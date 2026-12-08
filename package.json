@@ -1,0 +1,48 @@
+{
+  "name": "dsh-idasql-mode",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "IDASQL agent preset for DeepSeek Harness: the 16 IDASQL skills plus the mandatory idasql_agent.md orientation, scoped to one mode. IDASQL content by Elias Bachaalany.",
+  "license": "MIT AND LicenseRef-Human-Origin-Source-1.0",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "agent-preset",
+    "idasql",
+    "ida",
+    "reverse-engineering",
+    "sql"
+  ],
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "vendor/**",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "upstream.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "sync-upstream": "node scripts/sync-upstream.mjs",
+    "resolve-release": "node scripts/resolve-release.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

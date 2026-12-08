@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="IDASQL mode">
+  <defs>
+    <linearGradient id="idasql-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#idasql-bg)"/>
+  <ellipse cx="112" cy="72" rx="44" ry="16" fill="none" stroke="#ffffff" stroke-width="10"/>
+  <path d="M68 72v48c0 9 20 16 44 16s44-7 44-16V72" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M68 120v48c0 9 20 16 44 16 8 0 15-.7 21-2" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="166" cy="166" r="28" fill="none" stroke="#ffffff" stroke-width="10"/>
+  <path d="m186 186 22 22" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+</svg>

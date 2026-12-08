@@ -1,0 +1,8 @@
+node_modules/
+.npm-cache/
+.upstream/
+vendor.next/
+release.json
+*.log
+.DS_Store
+Thumbs.db

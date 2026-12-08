@@ -1,0 +1,75 @@
+name: Update vendored IDASQL content
+
+on:
+  schedule:
+    # Daily. The job is a no-op when there is no new common release tag.
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Optional tag present in both upstream repositories (for example v0.0.20)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-upstream
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Resolve upstream release
+        id: release
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: node scripts/resolve-release.mjs
+      - name: Check out IDASQL at the release tag
+        uses: actions/checkout@v4
+        with:
+          repository: allthingsida/idasql
+          ref: ${{ steps.release.outputs.tag }}
+          path: .upstream/idasql
+      - name: Check out IDASQL skills at the release tag
+        uses: actions/checkout@v4
+        with:
+          repository: allthingsida/idasql-skills
+          ref: ${{ steps.release.outputs.tag }}
+          path: .upstream/idasql-skills
+      - name: Record upstream commits
+        id: commits
+        run: |
+          echo "idasql=$(git -C .upstream/idasql rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "skills=$(git -C .upstream/idasql-skills rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - run: npm ci --ignore-scripts
+      - name: Vendor the coupled manual and skills
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          IDASQL_COMMIT: ${{ steps.commits.outputs.idasql }}
+          SKILLS_COMMIT: ${{ steps.commits.outputs.skills }}
+        run: node scripts/sync-upstream.mjs
+      - name: Validate the new content
+        run: npm run validate
+      - name: Commit and push
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No upstream changes for ${RELEASE_VERSION}."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: update vendored IDASQL content to ${RELEASE_VERSION}"
+          git push

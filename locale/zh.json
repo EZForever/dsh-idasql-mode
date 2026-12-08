@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "IDASQL 模式",
+    "description": "添加 IDASQL 逆向工程模式，包含 Elias Bachaalany（allthingsida/idasql）提供的完整 IDASQL 技能集。技能仅在该预设中可见，在标准、PTC、Minimal 和 Creator 模式下不可见。"
+  }
+}

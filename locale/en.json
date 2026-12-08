@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "IDASQL Mode",
+    "description": "Adds an IDASQL reverse-engineering mode with the full IDASQL skill set by Elias Bachaalany (allthingsida/idasql). The skills are scoped to this preset, so they stay invisible in Standard, PTC, Minimal, and Creator modes."
+  }
+}
