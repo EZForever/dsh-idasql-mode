@@ -5,6 +5,7 @@
     "idasql_agent.md": "a259da2fbe23ae82c407225af10390ad14dc43b9683b992bbae83fd6eaa18719",
     "licenses/idasql-LICENSE": "b5c3ae62196909d49188ae54aeda24cb36fc56c6e4da42777df811c1ffc95860",
     "licenses/idasql-skills-LICENSE": "b5c3ae62196909d49188ae54aeda24cb36fc56c6e4da42777df811c1ffc95860",
+    "licenses/idasql-THIRD-PARTY-NOTICES.md": "b6831fc9cefe82fd62469080dcdaa1c51ab8a24bbdd4cf1f79b047ef6f904fe1",
     "skills/analysis/agents/openai.yaml": "92e837316e9f75bd27987699e5b3d0e1dda0816cbd52412dc95b62f4df237b11",
     "skills/analysis/references/analysis-cookbook.md": "e87393c2c1525ca7e032fd0b0574d4f96df110b838d02de1b2726319750a92cb",
     "skills/analysis/references/crypto-detection.md": "01695ebcddc1d51257d729b93813e5ab7fd244ee8a60151c49da041b5da4e3a3",
