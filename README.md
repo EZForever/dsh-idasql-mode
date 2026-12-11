@@ -83,12 +83,32 @@ check the Plugins page for a preset diagnostic.
 - Raises the tool-result-pruner threshold to 200,000 characters. The manual is
   about 140 KB, and the standard 8 KB pruner would truncate the required read to
   a few KB.
+- Mounts the model-facing delegation tools (`subagent`, `subagent_fork`,
+  `send_message`, `list_agents`, `wait_agent`, and the workflow tools). It does
+  **not** install the Host `subagents` service; see [SUBAGENTS.md](SUBAGENTS.md).
+
+## Subagents and child presets
+
+An IDASQL root can create subagents with no extra profile setup. With no
+allowlist, the child inherits the parent preset (IDASQL). The `agent_preset`
+parameter appears only when `allowedAgentPresets` is configured on the tool
+instance the root uses; the shipped IDASQL preset does not set it.
+
+A **Standard** root cannot choose `agent_preset: idasql` by installing this
+bundle alone. That needs a profile-level override of the shipped `standard`
+preset, kept outside this bundle at
+[`profile-patches/allowed-agent-presets.yml`](profile-patches/allowed-agent-presets.yml).
+It is optional, restates the complete standard preset, and must be re-synced
+after a DSH upgrade. See [SUBAGENTS.md](SUBAGENTS.md) for the decision matrix,
+Host prerequisites, and diagnosis.
 
 ## Repository layout
 
 | Path | Purpose |
 | --- | --- |
 | `cordis.patch.yml` | The `preset-idasql` declaration and its DSH plugin rows. |
+| `SUBAGENTS.md` | Subagent prerequisites, child-preset selection, and diagnosis. |
+| `profile-patches/allowed-agent-presets.yml` | Optional profile-level override for Standard -> IDASQL child selection. |
 | `vendor/idasql_agent.md` | Unmodified IDASQL manual from the pinned release. |
 | `vendor/skills/` | Unmodified 16-skill set from the pinned release. |
 | `vendor/licenses/` | The upstream Human-Origin Source License texts. |
@@ -143,10 +163,11 @@ with a tag:
 
 1. Resolve the newest common tag (or use the supplied tag).
 2. Check out both upstream repositories at that tag.
-3. Vendor the content, validate it, and commit the result to `main`.
+3. Vendor the content, validate it, and commit the result to the repository's
+   default branch (`master` here).
 
-If `main` is branch-protected, replace the final commit/push step with a pull
-request step; the rest of the workflow is unchanged.
+If the default branch is protected, replace the final commit/push step with a
+pull request step; the rest of the workflow is unchanged.
 
 Local update:
 
@@ -174,12 +195,16 @@ recomputes the vendored manifest.
 **The mode disappeared after a DSH update.** A DSH upgrade can rewrite the
 profile's `dsh.profile.bundles` list and leave this bundle installed but
 unselected. Re-enable it in the Plugins page, or run `plugin_manager` with
-`set_bundle` and `target: idasql-dsh-preset`, `enabled: true`.
+`set_bundle` and `target: dsh-idasql-mode`, `enabled: true`.
 
 **The preset fails to resolve `vendor/...`.** Keep the package name
-`idasql-dsh-preset`; the `!!js` expressions resolve that name via
+`dsh-idasql-mode`; the `!!js` expressions resolve that name via
 `createRequire(baseUrl)`. If you rename the package, update both expressions in
 `cordis.patch.yml`.
+
+**The AI cannot create subagents.** The Host `subagents` service/providers may be
+missing, the session may predate the plugin update, or the model may be trying to
+choose a child preset without an allowlist. See [SUBAGENTS.md](SUBAGENTS.md).
 
 **The manual read is truncated.** The mode raises the pruner threshold to
 200,000 characters, but the read tool still caps one call at 2,000 lines and

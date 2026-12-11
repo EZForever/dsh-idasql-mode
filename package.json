@@ -28,6 +28,8 @@
     "locale/*.json",
     "icon.svg",
     "README.md",
+    "SUBAGENTS.md",
+    "profile-patches/**",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "upstream.json"
