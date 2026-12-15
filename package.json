@@ -1,10 +1,18 @@
 {
   "name": "dsh-idasql-mode",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "IDASQL agent preset for DeepSeek Harness: the 16 IDASQL skills plus the mandatory idasql_agent.md orientation, scoped to one mode. IDASQL content by Elias Bachaalany.",
   "license": "MIT AND LicenseRef-Human-Origin-Source-1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EZForever/dsh-idasql-mode.git"
+  },
+  "homepage": "https://github.com/EZForever/dsh-idasql-mode#readme",
+  "bugs": {
+    "url": "https://github.com/EZForever/dsh-idasql-mode/issues"
+  },
   "keywords": [
     "dsh",
     "deepseek-harness",
@@ -15,15 +23,18 @@
     "sql"
   ],
   "engines": {
-    "node": ">=24.9.0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.2"
   },
   "exports": {
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./standard-subagent": "./standard-subagent.js"
   },
   "files": [
     "cordis.patch.yml",
+    "standard-subagent.js",
     "vendor/**",
     "locale/*.json",
     "icon.svg",
@@ -41,6 +52,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "bump-version": "node scripts/bump-version.mjs",
     "sync-upstream": "node scripts/sync-upstream.mjs",
     "resolve-release": "node scripts/resolve-release.mjs"
   },

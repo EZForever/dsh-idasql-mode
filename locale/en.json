@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "IDASQL Mode",
-    "description": "Adds an IDASQL reverse-engineering mode with the full IDASQL skill set by Elias Bachaalany (allthingsida/idasql). The skills are scoped to this preset, so they stay invisible in Standard, PTC, Minimal, and Creator modes."
+    "title": "IDASQL mode",
+    "description": "Adds an IDASQL reverse-engineering mode with the 16 IDASQL skills and operating manual by Elias Bachaalany (allthingsida/idasql). The IDASQL skills load only in this preset, so other modes never see them. Standard-mode agents can spawn IDASQL children when the optional profile patch is installed."
   }
 }

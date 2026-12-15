@@ -1,4 +1,4 @@
-# IDASQL agent-preset bundle.
+# IDASQL agent-preset bundle. Target: DSH 0.3.0-rc.2.
 #
 # Self-contained install: the manual and the 16 skills are vendored inside this
 # package under `vendor/`. The preset resolves its own package directory from
@@ -8,10 +8,20 @@
 # Activation boundary: the preset owns its own `skill-filesystem` provider,
 # scoped to this preset's layer, and that provider scans ONLY this package's
 # `vendor/skills` directory. The host `skill-filesystem` row is disabled by the
-# Web bundle, so these skills appear in no other mode. Do not add the vendored
-# root to the user or project default roots: that would make the skills global.
+# Web bundle, so the IDASQL skills appear in no other mode. Host-level skill
+# providers (such as the Web bundle's `office` skill) remain visible to every
+# mode. Do not add the vendored root to the user or project default roots:
+# that would make the IDASQL skills global.
 #
 # The persona makes reading `vendor/idasql_agent.md` the mandatory first action.
+#
+# This preset mirrors the shipped `standard` tool set (including apply_patch,
+# tool-cordis, and tool-document) and intentionally keeps the plugin-manager
+# and plugin-market tools disabled.
+#
+# The optional Standard -> IDASQL subagent bridge lives in standard-subagent.js
+# and is inserted by profile-patches/allowed-agent-presets.yml; it is not a
+# preset row.
 
 - insert:
     - id: preset-idasql
@@ -68,8 +78,6 @@
             disabled: !!js process.platform !== 'win32'
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
-            config:
-              applyPatch: false
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -175,8 +183,12 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: true

@@ -39,10 +39,10 @@ does not modify the vendored content.
 
 ## Bundle glue
 
-The DSH preset wiring in this repository — `cordis.patch.yml`, `scripts/`,
-`locale/`, `icon.svg`, and the repository documentation — is licensed under the
-MIT License in [LICENSE](LICENSE). It is not a modification of the vendored
-IDASQL content.
+The DSH preset wiring in this repository — `cordis.patch.yml`,
+`standard-subagent.js`, `scripts/`, `locale/`, `icon.svg`, and the repository
+documentation — is licensed under the MIT License in [LICENSE](LICENSE). It is
+not a modification of the vendored IDASQL content.
 
 ## No affiliation or endorsement
 

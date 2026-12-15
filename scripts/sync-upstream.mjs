@@ -2,14 +2,14 @@
 // into this bundle's vendor/ directory.
 //
 // The workflow checks both repositories out at the same release tag, then runs:
-//   RELEASE_TAG=v0.0.20 \
+//   RELEASE_TAG=vX.Y.Z \
 //   IDASQL_COMMIT=<sha> SKILLS_COMMIT=<sha> \
 //   node scripts/sync-upstream.mjs
 //
 // Local use, after cloning both upstreams:
-//   git clone --depth 1 --branch v0.0.20 https://github.com/allthingsida/idasql.git .upstream/idasql
-//   git clone --depth 1 --branch v0.0.20 https://github.com/allthingsida/idasql-skills.git .upstream/idasql-skills
-//   RELEASE_VERSION=0.0.20 node scripts/sync-upstream.mjs
+//   git clone --depth 1 --branch vX.Y.Z https://github.com/allthingsida/idasql.git .upstream/idasql
+//   git clone --depth 1 --branch vX.Y.Z https://github.com/allthingsida/idasql-skills.git .upstream/idasql-skills
+//   RELEASE_VERSION=X.Y.Z node scripts/sync-upstream.mjs
 //
 // Every copied byte is an upstream byte. The generated vendor/manifest.json
 // records SHA-256 hashes so validate.mjs can prove the content was not edited.

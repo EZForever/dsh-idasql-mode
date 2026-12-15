@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Optional tag present in both upstream repositories (for example v0.0.20)"
+        description: "Optional tag present in both upstream repositories"
         required: false
         type: string
 
@@ -58,11 +58,28 @@ jobs:
           IDASQL_COMMIT: ${{ steps.commits.outputs.idasql }}
           SKILLS_COMMIT: ${{ steps.commits.outputs.skills }}
         run: node scripts/sync-upstream.mjs
+      - name: Detect vendored content changes
+        id: changes
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if [ -n "$(git status --porcelain -- vendor upstream.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No upstream changes for ${RELEASE_VERSION}."
+          fi
+      - name: Bump the bundle patch version
+        if: steps.changes.outputs.changed == 'true'
+        id: bump
+        run: node scripts/bump-version.mjs
       - name: Validate the new content
         run: npm run validate
       - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
         env:
           RELEASE_VERSION: ${{ steps.release.outputs.version }}
+          PLUGIN_VERSION: ${{ steps.bump.outputs.version }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No upstream changes for ${RELEASE_VERSION}."
@@ -71,5 +88,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "chore: update vendored IDASQL content to ${RELEASE_VERSION}"
+          git commit -m "chore: update vendored IDASQL content to ${RELEASE_VERSION} (plugin v${PLUGIN_VERSION})"
           git push

@@ -9,35 +9,48 @@ $DSH_HOME/profiles/<profile>/cordis.patch.yml
 
 ## `allowed-agent-presets.yml`
 
-Lets the **Standard** preset's `subagent` tool accept `agent_preset`, including
-`agent_preset: idasql`. It is needed only when a Standard (or other non-IDASQL)
-root should spawn an IDASQL child.
+Lets agents composed under the **Standard** preset choose
+`agent_preset: idasql` with the existing `subagent` tool. It is needed only when
+a Standard root should spawn an IDASQL child.
 
-It is not needed to create subagents **inside** IDASQL mode: the IDASQL preset
-already mounts its own delegation tools, and children inherit the parent preset
-unless an allowlist is present.
-
-The patch replaces the complete shipped `standard` preset because the Loader
-replaces a row's `config` wholesale. It restates every standard row as of the
-version it was copied from, plus:
+Merge this insert into the profile patch:
 
 ```yaml
-allowedAgentPresets:
-  - idasql
-  - standard
-  - ptc
-  - minimal
-  - cordis
+- insert:
+    - id: idasql-standard-subagent
+      name: dsh-idasql-mode/standard-subagent
 ```
 
-on the `tool-subagent` spawn instance. `tool-subagent-fork` keeps inheriting the
-parent preset.
+The row loads the small Host bridge shipped by this package. For each live
+Standard agent, the bridge mounts the official
+`@deepseek-ai/dsh-tool-subagent` on that agent's own scope with
+`allowedAgentPresets: ['idasql']`. The nearer registration shadows Standard's
+inherited `subagent` tool, so the tool schema gains the `agent_preset` choice.
+The Standard preset declaration and every other row are untouched. The bridge
+does nothing in IDASQL, PTC, Minimal, Creator, or other presets.
 
-### Maintenance
+### Migrating from the old patch
 
-- Re-copy the shipped standard preset and re-add `allowedAgentPresets` after a
-  DSH upgrade; otherwise the override can drop newly added standard rows.
-- Remove the block to revert to the shipped standard preset.
-- The allowlist must match the presets actually installed in the profile.
-- The profile patch only affects the Standard preset's spawn tool. It does not
-  change IDASQL mode.
+An earlier version of this file restated the complete `standard` preset to add
+`allowedAgentPresets`. The Loader replaces a row's `config` wholesale, so that
+copy had to be updated after every DSH release; on DSH 0.3 it still named the
+removed `@deepseek-ai/dsh-tool-office` and made Standard fail with an `office`
+row that never started.
+
+Delete the old `- id: preset-standard` block and replace it with the tiny insert
+above. Do not keep both: the old block bypasses the bridge and restores the
+stale copy.
+
+### Maintenance and removal
+
+- No copy of the Standard preset is stored here, so there is nothing to re-copy
+  after a DSH upgrade. The bridge does depend on the Standard preset id
+  (`standard`) and on DSH's `@deepseek-ai/dsh-tool-subagent` package; the
+  plugin's `engines.dsh` range and validation cover the supported DSH release.
+- Remove the insert to revert to the shipped Standard preset.
+- The bridge only affects the Standard preset's spawn tool. It does not change
+  IDASQL mode, and it is not needed to create subagents inside IDASQL mode: the
+  IDASQL preset mounts its own delegation tools and its children inherit IDASQL.
+- If another plugin registers a different `subagent` tool in the same agent
+  scope, the tool registry reports `INVALID_TOOL_COMPOSITION`; remove one of the
+  competing registrations.

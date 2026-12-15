@@ -1,14 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="IDASQL mode">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="IDASQL">
+  <title>IDASQL — SQL interface for IDA Pro</title>
   <defs>
-    <linearGradient id="idasql-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0ea5e9"/>
-      <stop offset="1" stop-color="#1e3a8a"/>
+    <linearGradient id="idasql-b" gradientUnits="userSpaceOnUse" x1="13.6" y1="3.2" x2="34.4" y2="16.4">
+      <stop stop-color="#4D6BFE"/><stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="idasql-c" gradientUnits="userSpaceOnUse" x1="24" y1="26.7" x2="24" y2="44.1">
+      <stop stop-color="#4D6BFE"/><stop offset="1" stop-color="#0891B2"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="56" fill="url(#idasql-bg)"/>
-  <ellipse cx="112" cy="72" rx="44" ry="16" fill="none" stroke="#ffffff" stroke-width="10"/>
-  <path d="M68 72v48c0 9 20 16 44 16s44-7 44-16V72" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-  <path d="M68 120v48c0 9 20 16 44 16 8 0 15-.7 21-2" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="166" cy="166" r="28" fill="none" stroke="#ffffff" stroke-width="10"/>
-  <path d="m186 186 22 22" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+  <g class="g-edges" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19.2 16.4 V19.6 Q19.2 21.6 17.2 21.6 H9.6 Q7.6 21.6 7.6 23.6 V32.7 Q7.6 34.6 9.5 34.6 H10.2" stroke="#00A870" stroke-width="3"/>
+    <path d="M28.8 16.4 V19.6 Q28.8 21.6 30.8 21.6 H38.4 Q40.4 21.6 40.4 23.6 V32.7 Q40.4 34.6 38.5 34.6 H37.8" stroke="#F43F5E" stroke-width="3"/>
+    <path d="M9.9 32.2 L13.3 34.6 L9.9 37 Z" fill="#00A870"/>
+    <path d="M38.1 32.2 L34.7 34.6 L38.1 37 Z" fill="#F43F5E"/>
+  </g>
+  <g class="g-db" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.2 30.2 A9.8 3.5 0 0 0 33.8 30.2 V40.6 A9.8 3.5 0 0 1 14.2 40.6 Z" fill="url(#idasql-c)" fill-opacity="0.12"/>
+    <path d="M14.2 30.2 V40.6 A9.8 3.5 0 0 0 33.8 40.6 V30.2" stroke="url(#idasql-c)" stroke-width="3"/>
+    <ellipse cx="24" cy="30.2" rx="9.8" ry="3.5" stroke="#0A9DB8" stroke-width="3" fill="#06B6D4" fill-opacity="0.16"/>
+  </g>
+  <g class="g-block" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="13.6" y="3.2" width="20.8" height="13.2" rx="3.4" stroke="url(#idasql-b)" stroke-width="3" fill="#4D6BFE" fill-opacity="0.1"/>
+    <path d="M18.2 7.9 H29.8" stroke="#4D6BFE" stroke-width="2.58"/>
+    <path d="M18.2 12.1 H24.6" stroke="#0A9DB8" stroke-width="2.58"/>
+  </g>
 </svg>
