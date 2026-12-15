@@ -1,10 +1,10 @@
 {
-  "releaseTag": "v0.0.20",
-  "idasqlVersion": "0.0.20",
-  "skillsVersion": "0.0.20",
-  "idasqlCommit": "e0bba9a7d2f5e3f9df7d7d8fe8eb30f5435283aa",
-  "skillsCommit": "a7c66b410fe856aea9a061259ad78ecdc970c432",
+  "releaseTag": "v0.0.21",
+  "idasqlVersion": "0.0.21",
+  "skillsVersion": "0.0.21",
+  "idasqlCommit": "26f62d49ec95f51f198815b3a0aa0fe35b19762f",
+  "skillsCommit": "1e504d1df2d17a6a99a730481bdffa0cbf684901",
   "idasqlRepo": "https://github.com/allthingsida/idasql",
   "skillsRepo": "https://github.com/allthingsida/idasql-skills",
-  "updatedAt": "2026-12-08T04:47:18.950Z"
+  "updatedAt": "2026-12-15T03:22:03.846Z"
 }
